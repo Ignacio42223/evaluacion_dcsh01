@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Visualización Creativa 1 - Radar X-Y{% endblock %}
+
+{% block content %}
+    <style>
+        #titulo-radar {
+            color: #0097e6;
+            text-shadow: 0 0 10px rgba(0, 151, 230, 0.3);
+        }
+        #sub-radar {
+            color: #718093;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        #cuadricula-radar {
+            border-collapse: separate;
+            border-spacing: 8px;
+            background-color: #1e272e;
+            padding: 20px;
+            border-radius: 50%; /* Transforma la matriz en un círculo de radar */
+            width: 280px;
+            height: 280px;
+            margin: 30px auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+        #nodo-apagado {
+            width: 45px;
+            height: 45px;
+            background-color: #2f3640;
+            border-radius: 50%;
+            border: 1px solid #718093;
+        }
+        #nodo-detectado {
+            width: 45px;
+            height: 45px;
+            background-color: #00a8ff;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #00a8ff;
+            border: 1px solid #ffffff;
+        }
+    </style>
+
+    <h1 id="titulo-radar">Vista de Radar de Barrido Geométrico</h1>
+    <p id="sub-radar">Representación esférica alternativa de los puntos activos transmitidos por el hardware.</p>
+
+    <table id="cuadricula-radar">
+        {% for fila in matriz %}
+        <tr>
+            {% for celda in fila %}
+                {% if celda == 1 %}
+                    <td id="nodo-detectado"></td>
+                {% else %}
+                    <td id="nodo-apagado"></td>
+                {% endif %}
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

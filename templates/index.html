@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Vista Principal - Mi Panel X-Y{% endblock %}
+
+{% block content %}
+    <h1 id="titulo-actividad">Evaluación Sumativa 4.2: Visualización de Datos X-Y</h1>
+    <h2 id="nombre-alumno">Desarrollado por: [Ignacio Henseleit Paredes]</h2>
+    
+    <hr id="separador">
+
+    <h3 id="titulo-explicacion">Funcionamiento del Sistema</h3>
+    <p id="texto-explicacion">
+        Esta plataforma web actúa como un panel de visualización en tiempo real. El sistema está diseñado 
+        para recibir coordenadas espaciales (X e Y) transmitidas de forma remota desde una aplicación móvil (APK). 
+        A continuación, los datos se procesan en el backend con Flask y se proyectan de manera dinámica sobre una 
+        matriz digital de 4x4. Las celdas marcadas en color representan los puntos geométricos activos en el hardware embebido.
+    </p>
+
+    <h3 id="titulo-matriz">Matriz de Monitoreo de Datos (4x4)</h3>
+    <table id="tabla-matriz">
+        {% for fila in matriz %}
+        <tr>
+            {% for celda in fila %}
+                {% if celda == 1 %}
+                    <td id="celda-activa" style="background-color: #2ecc71; color: white;">X</td>
+                {% else %}
+                    <td id="celda-vacia" style="background-color: #ffffff; color: #bdc3c7;">·</td>
+                {% endif %}
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

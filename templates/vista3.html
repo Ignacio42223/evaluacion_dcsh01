@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Visualización Creativa 2 - Panel Industrial{% endblock %}
+
+{% block content %}
+    <style>
+        #titulo-industrial {
+            color: #c23616;
+        }
+        #sub-industrial {
+            color: #718093;
+            margin-bottom: 25px;
+        }
+        #tabla-industrial {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        #tabla-industrial th {
+            background-color: #353b48;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #2f3640;
+        }
+        #tabla-industrial td {
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #dcdde1;
+        }
+        #alerta-critica {
+            background-color: #f5cd79;
+            color: #e66767;
+            border: 2px solid #e66767;
+            border-radius: 4px;
+            padding: 5px;
+        }
+        #estado-normal {
+            background-color: #d1f2eb;
+            color: #117a65;
+            border-radius: 4px;
+            padding: 5px;
+        }
+    </style>
+
+    <h1 id="titulo-industrial">Panel de Control y Alertas de Hardware</h1>
+    <p id="sub-industrial">Traducción de coordenadas X e Y a formato matricial de criticidad de sensores.</p>
+
+    <table id="tabla-industrial">
+        <thead>
+            <tr>
+                <th>Línea Base (X)</th>
+                <th>Columna 1 (Y)</th>
+                <th>Columna 2 (Y)</th>
+                <th>Columna 3 (Y)</th>
+                <th>Columna 4 (Y)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in matriz %}
+            <tr>
+                <td><strong>Fila {{ loop.index }}</strong></td>
+                {% for celda in fila %}
+                    <td>
+                        {% if celda == 1 %}
+                            <div id="alerta-critica">⚠️ CRÍTICO</div>
+                        {% else %}
+                            <div id="estado-normal">✔ OK</div>
+                        {% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Evaluación 4.2 - DCSH01{% endblock %}</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #2c3e50;
+        }
+        #menu-navegacion {
+            background-color: #0c2461;
+            padding: 15px 30px;
+        }
+        #lista-enlaces {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        #lista-enlaces li {
+            margin-right: 25px;
+        }
+        #lista-enlaces a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        #lista-enlaces a:hover {
+            color: #00a8ff;
+        }
+        #bloque-principal {
+            max-width: 900px;
+            margin: 35px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        
+        /* Estilos base por ID para la matriz X-Y que usaremos luego */
+        #tabla-matriz {
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        #tabla-matriz td {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #bdc3c7;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="menu-navegacion">
+        <ul id="lista-enlaces">
+            <li><a href="{{ url_for('index') }}">Vista Principal</a></li>
+            <li><a href="{{ url_for('vista2') }}">Visualización Creativa 1</a></li>
+            <li><a href="{{ url_for('vista3') }}">Visualización Creativa 2</a></li>
+        </ul>
+    </nav>
+
+    <div id="bloque-principal">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>
