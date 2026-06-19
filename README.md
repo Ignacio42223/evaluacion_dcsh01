@@ -1,7 +1,7 @@
 # Evaluación Sumativa 4.2 - Desarrollo de Software para Hardware (DCSH01)
 
 ## Información del Estudiante
-* **Nombre:** [Escribe Aquí Tu Nombre Completo]
+* **Nombre:** Ignacio Henseleit Paredes
 * **Asignatura:** Desarrollo de Software para Hardware (DCSH01)
 * **Institución:** INACAP
 * **Fecha de Entrega:** Junio 2026
